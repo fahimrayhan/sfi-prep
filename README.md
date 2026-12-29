@@ -20,6 +20,16 @@ A lightweight, zero-dependency web app built to practice for the **SFI Course C 
 - `localStorage` for offline progress persistence
 - GitHub Pages for hosting
 
+## Screenshots
+
+### Dashboard
+
+![SFI Prep dashboard](screenshots/screenshot1.jpg)
+
+### Practice View
+
+![SFI Prep practice view](screenshots/screenshot2.jpg)
+
 ## Usage
 
 ### Run on the Web / iPhone
