@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Practice for the SFI C and D national exams.">
+  <title>SFI C + D</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%231a5fb4'/><text x='16' y='23' font-family='sans-serif' font-size='20' font-weight='700' text-anchor='middle' fill='%23ffd54a'>å</text></svg>">
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    try {
+      document.documentElement.dataset.theme = JSON.parse(localStorage.getItem('sfi-prep') || '{}').theme
+        || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    } catch { document.documentElement.dataset.theme = 'light'; }
+  </script>
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="#/">SFI <span class="en">C</span><span class="ett">D</span></a>
+    <nav id="nav" aria-label="Main"></nav>
+    <div id="controls"></div>
+  </header>
+  <main id="main" tabindex="-1"></main>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <noscript>This app needs JavaScript.</noscript>
+
+  <script src="data/vocab.js"></script>
+  <script src="data/grammar.js"></script>
+  <script src="data/reading.js"></script>
+  <script src="data/listening.js"></script>
+  <script src="data/writing.js"></script>
+  <script src="data/speaking.js"></script>
+  <script src="data/cheatsheet.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
