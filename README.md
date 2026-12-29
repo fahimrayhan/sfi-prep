@@ -33,7 +33,7 @@ A lightweight, zero-dependency web app built to practice for the **SFI Course C 
 ## Usage
 
 ### Run on the Web / iPhone
-1. Open the live GitHub Pages URL: `https://<your-username>.github.io/sfi-prep/`
+1. Open the live GitHub Pages URL: https://fahimrayhan.github.io/sfi-prep/
 2. On iPhone Safari, tap **Share → Add to Home Screen** to use it like a standalone app.
 3. For better Swedish voice quality, enable **Enhanced/Premium** Swedish voices in your OS settings (macOS / iOS) or open the app in **Microsoft Edge** on desktop.
 
@@ -41,6 +41,7 @@ A lightweight, zero-dependency web app built to practice for the **SFI Course C 
 Clone or download the repo and open `index.html` directly in your browser.
 
 ```bash
-git clone [https://github.com/](https://github.com/)<your-username>/sfi-prep.git
+git clone https://github.com/fahimrayhan/sfi-prep.git
 cd sfi-prep
 open index.html
+```

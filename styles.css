@@ -64,6 +64,8 @@ main:focus { outline: none; }
 
 main { max-width: 60rem; margin: 0 auto; padding: 1.75rem 1.25rem 4rem; display: grid; gap: 1.25rem; }
 main > * { min-width: 0; }
+footer { max-width: 60rem; margin: 0 auto; padding: 0 1.25rem 2rem; color: var(--muted); font-size: .85rem; }
+footer p { margin: 0 0 .4rem; }
 
 .stack { display: grid; gap: .9rem; align-content: start; }
 .stack > * { min-width: 0; }
@@ -220,7 +222,8 @@ summary { cursor: pointer; font-weight: 600; padding: .3rem 0; }
   #nav { overflow-x: auto; }
   #nav a { flex: 1 0 auto; text-align: center; padding: .7rem .25rem; font-size: .78rem; }
   .exam-bar { top: 3.75rem; }
-  main { padding: 1.25rem 1rem 6.5rem; }
+  main { padding: 1.25rem 1rem 2.5rem; }
+  footer { padding: 0 1rem calc(5rem + env(safe-area-inset-bottom)); }
 }
 @media (max-width: 700px) {
   .cols { grid-template-columns: minmax(0, 1fr); }

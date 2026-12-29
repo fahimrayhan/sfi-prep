@@ -1269,6 +1269,7 @@ function mockResults() {
 
 /* ---------- Router and shell ---------- */
 
+const homeTitle = document.title;
 let cleanup = [];
 
 const ROUTES = {
@@ -1296,7 +1297,8 @@ function route() {
   const [area = '', id, sub] = location.hash.replace(/^#\/?/, '').split('/');
   const view = Object.hasOwn(ROUTES, area) && ROUTES[area](id, sub);
   $('main').replaceChildren(...[].concat(view || page('Hittades inte', 'That page does not exist.', link('Go to the start page', '#/', '.primary'))).flat(Infinity).filter(Boolean));
-  document.title = (AREAS[area] ? AREAS[area].sv + ' – ' : '') + 'SFI C + D';
+  const name = { ...AREAS, fusk: { sv: 'Fuskblad' }, mock: { sv: 'Provträning' } }[area]?.sv;
+  document.title = name ? `${name} – SFI C + D` : homeTitle;
   $('nav').querySelectorAll('a').forEach(a => a.dataset.area === area ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
 }
 
