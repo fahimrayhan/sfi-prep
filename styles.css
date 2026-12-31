@@ -216,7 +216,26 @@ form.answer input { flex: 1; min-width: 0; }
 .scene .top { fill: var(--surface); }
 .scene .side { fill: var(--line); }
 .scene .line { fill: none; stroke-width: 4; }
+.scene .go { stroke-width: 3; }
+.scene text { fill: var(--ink); stroke: none; font-size: 13px; text-anchor: middle; }
 .scene .shadow { fill: var(--muted); stroke: none; }
+
+.build { display: grid; gap: .5rem; }
+.build > div { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .55rem; padding: .45rem 0; border-bottom: 1px solid var(--line); }
+.build .gender { min-width: 2.9rem; text-align: center; }
+.build del { color: var(--muted); }
+.ending { background: var(--ink); color: var(--surface); border-radius: 4px; padding: .05rem .2rem; margin: 0 1px; }
+
+.scale { display: grid; gap: .8rem; }
+.scale > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: .3rem 1.5rem; align-items: center; }
+.meter { height: .8rem; border: 1px solid var(--muted); border-radius: 99px; overflow: hidden; }
+.meter i { display: block; height: 100%; background: var(--ink); }
+
+.idea { max-width: 62ch; font-size: 1.1rem; }
+.examples, .mistakes { list-style: none; padding: 0; display: grid; gap: .7rem; }
+.examples li { display: flex; gap: .75rem; align-items: center; }
+.mistakes .no { color: var(--bad); font-weight: 700; }
+.mistakes .ok { color: var(--good); font-weight: 700; }
 
 .sheet { display: grid; gap: 1.25rem; }
 .sheet .panel { scroll-margin-top: 5rem; }
@@ -263,6 +282,7 @@ summary { cursor: pointer; font-weight: 600; padding: .3rem 0; }
   .order { gap: .25rem; }
   .order li { min-width: 2.6rem; padding: .4rem .3rem; }
   .order small { font-size: .65rem; }
+  .scale > div { grid-template-columns: minmax(0, 1fr); }
   .scenes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   div.halves { grid-template-columns: minmax(0, 1fr); }
   .areas { grid-template-columns: repeat(2, minmax(0, 1fr)); }

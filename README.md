@@ -6,7 +6,7 @@ A lightweight, zero-dependency web app built to practice for the **SFI Course C 
 
 - **Dashboard (`Hem`)**: Daily goal tracker (Relaxed 15m / Standard 30m / Intensive 60m), streak counter, weak-spot overview, and **SFI C / D / Both** level toggle.
 - **Vocabulary (`Ord`)**: Spaced-repetition (SRS) flashcards across everyday life, health, housing, work/studies, society/news, and connectors—with `en`/`ett` forms, plurals, audio, and saved words.
-- **Grammar (`Grammatik`)**: Interactive drills covering V2 word order, BIFF rule (subordinate clauses), verb tenses & groups 1–4, `en`/`ett`, plurals, adjectives, pronouns, and prepositions.
+- **Grammar (`Grammatik`)**: 21 topics from word order, tenses and `en`/`ett` to passive, conditionals and participles—each with a plain explanation, a visual, examples with audio, common mistakes, a memory tip and drills.
 - **Reading (`Läsa`) & Listening (`Höra`)**: Exam-style short notices, articles, dialogues, and announcements with comprehension checks, hideable transcripts, and customizable `sv-SE` voice playback.
 - **Writing (`Skriva`) & Speaking (`Tala`)**: Informal and formal task prompts with word counters, phrase banks, checklists, model answers, and individual/paired speaking simulators.
 - **Cheat Sheet (`Fuskblad`)**: Quick-reference tables for verb groups, top irregular verbs, sentence structure, and useful exam phrases.

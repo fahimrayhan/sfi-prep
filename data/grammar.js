@@ -463,5 +463,324 @@ SFI.grammar = [
       { lv: 'D', type: 'fill', q: 'Hon besöker sin mamma en gång ___ månaden.', a: ['i'], options: ['i', 'om', 'på'], why: 'I veckan, i månaden.' },
       { lv: 'D', type: 'fill', q: 'Ta medicinen två gånger ___ dagen.', a: ['om'], options: ['om', 'i', 'på'], why: 'Om dagen, om året.' }
     ]
+  },
+  {
+    id: 'questions', title: 'Frågor och svar', en: 'Questions and short answers',
+    rules: [
+      'The question word comes first, then the verb, then the subject: *Var bor* du?',
+      '*Var* asks about a place, *vart* about movement to a place, *varifrån* about movement from it.',
+      '*Vilken, vilket, vilka* agree with the noun: vilken bil, vilket hus, vilka skor.',
+      'When the question word is the subject, the verb follows directly: *Vem bor* här?',
+      '*Hur* joins with other words: hur gammal, hur länge, hur ofta, hur många (countable), hur mycket (uncountable).',
+      'Answer yes to a negative question with *jo*: Har du inte ätit? *Jo*, det har jag.',
+      'Short answers repeat har, är, kan and other auxiliaries. For other verbs use *göra*: Röker du? Nej, det *gör* jag inte.'
+    ],
+    table: [['Frågeord', 'English', 'Svar'], ['vem', 'who', 'Min syster.'], ['vad', 'what', 'En bok.'], ['var', 'where', 'I Malmö.'], ['vart', 'where to', 'Till Malmö.'], ['när', 'when', 'På måndag.'], ['varför', 'why', 'För att jag är trött.'], ['hur', 'how', 'Med buss.']],
+    items: [
+      { lv: 'C', type: 'fill', q: '___ kommer du? – Från Syrien.', a: ['Varifrån'], options: ['Var', 'Vart', 'Varifrån'], why: '"Från" in the answer: varifrån.' },
+      { lv: 'C', type: 'fill', q: '___ ska du åka i sommar? – Till Italien.', a: ['Vart'], options: ['Var', 'Vart', 'När'], why: 'Movement to a place: vart.' },
+      { lv: 'C', type: 'fill', q: '___ ligger biblioteket? – Bredvid stationen.', a: ['Var'], options: ['Var', 'Vart', 'Hur'], why: 'A place, no movement: var.' },
+      { lv: 'C', type: 'fill', q: '___ skor vill du ha?', a: ['Vilka'], options: ['Vilken', 'Vilket', 'Vilka'], why: 'Skor is plural: vilka.' },
+      { lv: 'C', type: 'fill', q: '___ språk talar du bäst?', a: ['Vilket'], options: ['Vilken', 'Vilket', 'Vilka'], why: 'Ett språk: vilket.' },
+      { lv: 'C', type: 'fill', q: 'Hur ___ barn har ni?', a: ['många'], options: ['många', 'mycket', 'länge'], why: 'You can count children: många.' },
+      { lv: 'C', type: 'fill', q: 'Är du inte hungrig? – ___, jättehungrig!', a: ['Jo'], options: ['Ja', 'Jo', 'Nej'], why: 'Yes to a negative question is "jo".' },
+      { lv: 'C', type: 'fill', q: 'Bor du här? – Ja, det ___ jag.', a: ['gör'], options: ['gör', 'är', 'bor'], why: 'Bor is a normal verb, so the short answer uses "gör".' },
+      { lv: 'C', type: 'fill', q: 'Kan du simma? – Nej, det ___ jag inte.', a: ['kan'], options: ['gör', 'kan', 'är'], why: 'Auxiliaries are repeated: kan.' },
+      { lv: 'C', type: 'order', q: 'Make a question. Start with "varför".', en: 'Why are you learning Swedish?', a: 'varför|lär|du|dig|svenska', end: '?', why: 'Question word, verb, subject. "Dig" follows the subject.' },
+      { lv: 'C', type: 'order', q: 'Make a question. Start with "hur länge".', en: 'How long have you lived here?', a: 'hur länge|har|du|bott|här', end: '?', why: '"Hur länge" is one position, then the verb.' },
+      { lv: 'D', type: 'order', q: 'Make a question. Start with "vem".', en: 'Who is going to help us tomorrow?', a: 'vem|ska|hjälpa|oss|i morgon', end: '?', why: '"Vem" is the subject, so the verb follows directly.' }
+    ]
+  },
+  {
+    id: 'modals', title: 'Hjälpverb och infinitiv', en: 'Modal verbs and the infinitive',
+    rules: [
+      'After *kan, vill, ska, måste, får, bör* and *brukar* comes an infinitive without "att": Jag *kan simma*.',
+      '*Får* gives permission, *får inte* forbids: Du *får inte* röka här.',
+      '*Behöver inte* means it is not necessary: Du *behöver inte* betala.',
+      '*Bör* and *borde* give advice. *Borde* is softer and more common in speech.',
+      '*Brukar* is for habits: Jag *brukar* vakna klockan sju.',
+      'Many other verbs take *att*: försöka att, glömma att, tycka om att. With försöka and börja, "att" is often left out.',
+      'After a preposition you need *att* + infinitive: *för att* lära, *utan att* tänka, *genom att* läsa.'
+    ],
+    table: [['Presens', 'Preteritum', 'Betydelse', 'Exempel'], ['kan', 'kunde', 'ability, possibility', 'Jag kan köra bil.'], ['vill', 'ville', 'wish', 'Vill du dansa?'], ['ska', 'skulle', 'plan, demand', 'Vi ska flytta.'], ['måste', 'måste', 'necessity', 'Jag måste gå.'], ['får', 'fick', 'permission', 'Får jag komma in?'], ['bör', 'borde', 'advice', 'Du borde vila.'], ['brukar', 'brukade', 'habit', 'Vi brukar äta sent.']],
+    items: [
+      { lv: 'C', type: 'fill', q: 'Jag måste ___ hem nu.', a: ['gå'], options: ['går', 'gå', 'att gå'], why: 'Infinitive without "att" after måste.' },
+      { lv: 'C', type: 'fill', q: 'Du ___ inte parkera här. Det är förbjudet.', a: ['får'], options: ['får', 'behöver', 'brukar'], why: 'Forbidden: får inte.' },
+      { lv: 'C', type: 'fill', q: 'Det är gratis, så du ___ inte betala.', a: ['behöver'], options: ['får', 'behöver', 'bör'], why: 'Not necessary: behöver inte.' },
+      { lv: 'C', type: 'fill', q: 'Jag ___ dricka kaffe varje morgon.', a: ['brukar'], options: ['brukar', 'får', 'borde'], why: 'A habit: brukar.' },
+      { lv: 'C', type: 'fill', q: 'Vill du ___ med oss i kväll?', a: ['äta'], options: ['äter', 'äta', 'att äta'], why: 'Infinitive after vill.' },
+      { lv: 'C', type: 'fill', q: 'Igår ___ jag inte komma.', a: ['kunde'], options: ['kan', 'kunde', 'kunnat'], why: '"Igår" needs preteritum: kunde.' },
+      { lv: 'C', type: 'fill', q: 'Jag tycker om ___ laga mat.', a: ['att'], options: ['att', 'och', 'inget ord'], why: 'Tycka om takes "att" before an infinitive.' },
+      { lv: 'D', type: 'fill', q: 'Du ser trött ut. Du ___ gå och lägga dig.', a: ['borde'], options: ['borde', 'brukar', 'fick'], why: 'Advice: borde.' },
+      { lv: 'D', type: 'fill', q: 'Hon gick utan ___ säga hej då.', a: ['att'], options: ['att', 'och', 'för'], why: 'Preposition + att + infinitive.' },
+      { lv: 'D', type: 'fill', q: 'Vi ___ åka hem när bilen gick sönder.', a: ['fick'], options: ['får', 'fick', 'fått'], why: 'Past tense of får. Here it means "had to".' },
+      { lv: 'C', type: 'order', q: 'Start with "jag".', en: 'I want to learn to swim.', a: 'jag|vill|lära|mig|att|simma', why: 'Vill + infinitive without "att". Lära sig takes "att".' },
+      { lv: 'D', type: 'order', q: 'Start with "man".', en: 'You can save money by cooking at home.', a: 'man|kan|spara|pengar|genom att|laga|mat|hemma', why: 'Genom att + infinitive.' }
+    ]
+  },
+  {
+    id: 'imperative', title: 'Imperativ', en: 'Commands and requests',
+    rules: [
+      'Use the imperative for instructions, requests and advice. There is no subject: *Vänta* här!',
+      'If presens ends in *-ar*, remove only the -r: talar, *tala!* Öppnar, *öppna!*',
+      'If presens ends in *-er*, remove -er: ringer, *ring!* Skriver, *skriv!*',
+      'Short verbs lose the -r: går, *gå!* Bor, *bo!*',
+      '*Inte* comes after the verb: *Glöm inte* nyckeln!',
+      'Learn these: är, *var!* Gör, *gör!* Kör, *kör!* Har, *ha!*',
+      'To be polite, add *tack* or ask a question: *Kan du* öppna fönstret? *Skulle du kunna* hjälpa mig?'
+    ],
+    table: [['Presens', 'Imperativ', 'Exempel'], ['väntar', 'vänta', 'Vänta lite!'], ['läser', 'läs', 'Läs texten!'], ['kommer', 'kom', 'Kom in!'], ['går', 'gå', 'Gå rakt fram!'], ['är', 'var', 'Var försiktig!'], ['gör', 'gör', 'Gör så här!']],
+    items: [
+      { lv: 'C', type: 'fill', q: '___ på mig!', hint: 'väntar', a: ['Vänta'], why: 'Presens -ar: remove the -r.' },
+      { lv: 'C', type: 'fill', q: '___ texten en gång till!', hint: 'läser', a: ['Läs'], why: 'Presens -er: remove -er.' },
+      { lv: 'C', type: 'fill', q: '___ in och sätt dig!', hint: 'kommer', a: ['Kom'], why: 'Presens -er: remove -er. One m at the end.' },
+      { lv: 'C', type: 'fill', q: '___ rakt fram och sedan till höger.', hint: 'går', a: ['Gå'], why: 'Short verb: remove the -r.' },
+      { lv: 'C', type: 'fill', q: '___ snäll mot din bror!', a: ['Var'], options: ['Är', 'Var', 'Vara'], why: 'Imperative of vara: var.' },
+      { lv: 'C', type: 'fill', q: '___ dörren, tack!', a: ['Stäng'], options: ['Stäng', 'Stänga', 'Stänger'], why: 'Stänger: remove -er.' },
+      { lv: 'C', type: 'fill', q: 'Glöm ___ att köpa mjölk!', a: ['inte'], options: ['inte', 'ingen', 'nej'], why: '"Inte" comes after the imperative.' },
+      { lv: 'C', type: 'fill', q: '___ fönstret! Det är varmt här.', a: ['Öppna'], options: ['Öppen', 'Öppna', 'Öppnar'], why: 'Presens -ar: öppna.' },
+      { lv: 'D', type: 'fill', q: '___ dina svar med exempel ur texten.', hint: 'motiverar', a: ['Motivera'], why: 'Verbs in -era are group 1: only the -r goes.' },
+      { lv: 'D', type: 'fill', q: 'Skulle du kunna ___ mig med den här blanketten?', a: ['hjälpa'], options: ['hjälp', 'hjälpa', 'hjälper'], why: 'A polite question uses the infinitive, not the imperative.' },
+      { lv: 'C', type: 'order', q: 'Tell someone not to call after nine.', en: 'Do not call after nine!', a: 'ring|inte|efter klockan nio', end: '!', why: 'Imperative first, then "inte".' },
+      { lv: 'D', type: 'order', q: 'Make a polite question. Start with "skulle".', en: 'Could you speak a little more slowly?', a: 'skulle|du|kunna|tala|lite långsammare', end: '?', why: 'Skulle + du + kunna + infinitive is very polite.' }
+    ]
+  },
+  {
+    id: 'particles', title: 'Partikelverb och reflexiva verb', en: 'Particle and reflexive verbs',
+    rules: [
+      'A particle is a small stressed word that changes the verb: tycka (think), tycka *om* (like).',
+      '*Inte* goes between the verb and the particle: Jag tycker *inte om* kaffe.',
+      'The object comes after the particle: Stäng *av* datorn. Stäng *av* den.',
+      'Reflexive verbs need mig, dig, sig, oss, er, sig: Jag känner *mig* trött. Hon känner *sig* trött.',
+      'With inverted order the pronoun follows the subject: I dag känner *jag mig* pigg.',
+      'Some verbs have both. The particle comes first: Ta *på dig* jackan!'
+    ],
+    table: [['Verb', 'English', 'Exempel'], ['tycka om', 'like', 'Jag tycker om musik.'], ['gå upp', 'get up', 'Hon går upp tidigt.'], ['stänga av', 'turn off', 'Stäng av ljudet!'], ['hålla med', 'agree', 'Jag håller med dig.'], ['känna sig', 'feel', 'Han känner sig sjuk.'], ['lära sig', 'learn', 'Vi lär oss svenska.'], ['sätta sig', 'sit down', 'Sätt dig här!']],
+    items: [
+      { lv: 'C', type: 'fill', q: 'Jag går ___ klockan sex varje morgon.', a: ['upp'], options: ['upp', 'på', 'om'], why: 'Gå upp: get out of bed.' },
+      { lv: 'C', type: 'fill', q: 'Hon tycker ___ choklad.', a: ['om'], options: ['om', 'på', 'av'], why: 'Tycka om: like.' },
+      { lv: 'C', type: 'fill', q: 'Vi lär ___ svenska på kvällarna.', hint: 'sig', a: ['oss'], why: 'The pronoun follows the subject: vi, oss.' },
+      { lv: 'C', type: 'fill', q: 'Erik känner ___ inte bra i dag.', a: ['sig'], options: ['sig', 'honom', 'han'], why: 'Same person as the subject: sig.' },
+      { lv: 'C', type: 'fill', q: 'Kan du stänga ___ tv:n?', a: ['av'], options: ['av', 'på', 'om'], why: 'Stänga av: turn off.' },
+      { lv: 'C', type: 'fill', q: 'Skynda ___! Bussen går nu.', a: ['dig'], options: ['dig', 'du', 'sig'], why: 'You are talking to "du", so dig.' },
+      { lv: 'C', type: 'fill', q: 'Barnen tvättar ___ innan de äter.', a: ['sig'], options: ['sig', 'dem', 'de'], why: 'De as subject: sig.' },
+      { lv: 'D', type: 'fill', q: 'Mötet är inställt. Vi har skjutit ___ det till nästa vecka.', a: ['upp'], options: ['upp', 'av', 'in'], why: 'Skjuta upp: postpone.' },
+      { lv: 'D', type: 'fill', q: 'Jag håller inte ___ dig i den frågan.', a: ['med'], options: ['med', 'på', 'om'], why: 'Hålla med: agree.' },
+      { lv: 'D', type: 'fill', q: 'De har bestämt ___ för att flytta.', a: ['sig'], options: ['sig', 'dem', 'oss'], why: 'Bestämma sig för: decide.' },
+      { lv: 'C', type: 'order', q: 'Start with "jag". Use "inte".', en: 'I do not like coffee.', a: 'jag|tycker|inte|om|kaffe', why: '"Inte" goes between the verb and the particle.' },
+      { lv: 'D', type: 'order', q: 'Start with "i dag".', en: 'Today I feel much better.', a: 'i dag|känner|jag|mig|mycket bättre', why: 'Verb, subject, then the reflexive pronoun.' }
+    ]
+  },
+  {
+    id: 'connectors', title: 'Binda ihop meningar', en: 'Joining sentences',
+    rules: [
+      '*Och, men, eller, så, för* join two main clauses. They take no place, so subject + verb follows: Jag är trött, *men jag* går ut.',
+      '*Eftersom, att, om, när, fast, trots att* start a subordinate clause: *Inte* comes before the verb.',
+      '*Därför, dessutom, sedan, ändå, däremot* are adverbs. In first place, the verb comes next: *Därför går* jag hem.',
+      '"Because" can be *för* + main clause or *eftersom* + subordinate clause. Only eftersom can start the sentence.',
+      '*Så* gives a result. *För att* gives a purpose: Jag pluggar *för att* klara provet.',
+      'Pairs: *både* … *och*, *antingen* … *eller*, *varken* … *eller* (neither … nor).'
+    ],
+    table: [['Typ', 'Ord', 'Ordföljd efter'], ['Plats 0', 'och, men, eller, så, för', 'subject + verb'], ['Bisats', 'eftersom, att, om, när, trots att', 'subject + inte + verb'], ['Plats 1', 'därför, dessutom, sedan, ändå', 'verb + subject']],
+    items: [
+      { lv: 'C', type: 'fill', q: 'Jag är hungrig, ___ jag lagar mat.', a: ['så'], options: ['så', 'därför', 'att'], why: 'A result with subject + verb after it: så.' },
+      { lv: 'C', type: 'fill', q: 'Hon är sjuk. Därför ___ hemma.', a: ['stannar hon'], options: ['hon stannar', 'stannar hon', 'hon stanna'], why: 'Därför takes first place: verb next.' },
+      { lv: 'C', type: 'fill', q: 'Vi går ut, men ___ inte länge.', a: ['vi stannar'], options: ['vi stannar', 'stannar vi', 'vi stanna'], why: '"Men" takes no place: subject + verb.' },
+      { lv: 'C', type: 'fill', q: '___ det regnade tog vi bussen.', a: ['Eftersom'], options: ['Eftersom', 'Därför', 'För'], why: 'Only eftersom can start the sentence like this.' },
+      { lv: 'C', type: 'fill', q: 'Jag läser svenska ___ få ett bättre jobb.', a: ['för att'], options: ['för att', 'eftersom', 'så'], why: 'A purpose with an infinitive: för att.' },
+      { lv: 'C', type: 'fill', q: 'Vill du ha kaffe ___ te?', a: ['eller'], options: ['eller', 'men', 'så'], why: 'A choice: eller.' },
+      { lv: 'D', type: 'fill', q: 'Lägenheten är liten. Dessutom ___ dyr.', a: ['är den'], options: ['den är', 'är den', 'den vara'], why: 'Dessutom takes first place: verb next.' },
+      { lv: 'D', type: 'fill', q: 'Han gick till jobbet ___ han var sjuk.', a: ['trots att'], options: ['trots', 'trots att', 'därför'], why: 'A clause follows, so "trots att". "Trots" takes a noun.' },
+      { lv: 'D', type: 'fill', q: 'Jag har ___ tid eller pengar.', a: ['varken'], options: ['varken', 'både', 'antingen'], why: 'Varken … eller: neither … nor.' },
+      { lv: 'D', type: 'fill', q: 'Boken är ___ rolig och lärorik.', a: ['både'], options: ['både', 'varken', 'antingen'], why: 'Både … och: both … and.' },
+      { lv: 'C', type: 'order', q: 'Start with "jag stannar". Use "för".', en: 'I am staying home because I am tired.', a: 'jag|stannar|hemma|för|jag|är|trött', why: 'För + subject + verb.' },
+      { lv: 'D', type: 'order', q: 'Start with "trots att".', en: 'Although it was not cheap, we bought it.', a: 'trots att|det|inte|var|billigt|köpte|vi|det', why: '"Inte" before the verb in the bisats, then the main clause is inverted.' }
+    ]
+  },
+  {
+    id: 'relative', title: 'Som-satser', en: 'Relative clauses',
+    rules: [
+      '*Som* means who, which or that. It never changes: mannen *som* bor här, bilarna *som* står där.',
+      'You can leave out som when a new subject follows: Boken *(som) jag* läser är bra.',
+      'You must keep som when it is the subject: Kvinnan *som ringde* heter Eva.',
+      'A som-clause is a bisats, so inte comes before the verb: en vän som *inte äter* kött.',
+      'A preposition stays at the end: Huset som jag bor *i* är gammalt.',
+      'For places, use *där*. With movement, use *dit*: staden *där* jag bor, staden *dit* jag flyttade.',
+      '*Vars* means whose. *Vilket* refers to the whole sentence before: Han kom sent, *vilket* var synd.'
+    ],
+    table: [['Ord', 'English', 'Exempel'], ['som', 'who, which, that', 'en film som är rolig'], ['där', 'where', 'ett land där det är varmt'], ['dit', 'to which', 'ön dit vi åkte'], ['vars', 'whose', 'en man vars bil är röd'], ['vilket', 'which (whole sentence)', 'Det regnade, vilket var tråkigt.']],
+    items: [
+      { lv: 'C', type: 'fill', q: 'Jag har en bror ___ bor i Norge.', a: ['som'], options: ['som', 'vem', 'han'], why: 'Som joins the two sentences.' },
+      { lv: 'C', type: 'fill', q: 'Staden ___ jag bor är ganska liten.', a: ['där'], options: ['där', 'som', 'dit'], why: 'A place with no movement: där.' },
+      { lv: 'C', type: 'fill', q: 'Det är en film som ___ rolig.', a: ['inte är'], options: ['är inte', 'inte är', 'inte'], why: 'A som-clause is a bisats: inte before the verb.' },
+      { lv: 'C', type: 'fill', q: 'Bilen ___ står där är min.', a: ['som'], options: ['som', 'där', 'den'], why: 'Som is the subject here and cannot be left out.' },
+      { lv: 'C', type: 'fill', q: 'Hur mår tjejen som du jobbar ___?', a: ['med'], options: ['med', 'henne', 'där'], why: 'The preposition stays at the end.' },
+      { lv: 'D', type: 'fill', q: 'Kvinnan ___ son går i min klass är läkare.', a: ['vars'], options: ['vars', 'som', 'vilken'], why: 'Whose son: vars.' },
+      { lv: 'D', type: 'fill', q: 'Han glömde mötet, ___ gjorde chefen arg.', a: ['vilket'], options: ['vilket', 'som', 'vars'], why: 'It refers to the whole sentence: vilket.' },
+      { lv: 'D', type: 'fill', q: 'Ön ___ vi reste i somras ligger i Grekland.', a: ['dit'], options: ['där', 'dit', 'som'], why: 'Movement to a place: dit.' },
+      { lv: 'D', type: 'fill', q: 'Företaget som jag har sökt jobb ___ ligger i Lund.', hint: 'preposition', a: ['på'], why: 'Söka jobb på ett företag. The preposition stays at the end.' },
+      { lv: 'D', type: 'fill', q: 'De som ___ kan komma måste ringa.', hint: 'not', a: ['inte'], why: '"Inte" comes before the finite verb in the som-clause.' },
+      { lv: 'C', type: 'order', q: 'Start with "jag känner".', en: 'I know a man who speaks five languages.', a: 'jag|känner|en man|som|talar|fem språk', why: 'Som comes right after the word it describes.' },
+      { lv: 'D', type: 'order', q: 'Start with "boken".', en: 'The book I bought was not good.', a: 'boken|jag|köpte|var|inte|bra', why: 'Som is left out because the new subject "jag" follows.' }
+    ]
+  },
+  {
+    id: 'passive', title: 'Passiv och s-verb', en: 'Passive and -s verbs',
+    rules: [
+      'Passive tells what happens to something. Replace -r with *-s*: Dörren öppna*s*. After -er, use -s on the stem: stänger, stäng*s*.',
+      'In preteritum and supinum, add -s: öppnade*s*, har öppnat*s*.',
+      'Use *av* for the person who does it: Boken skrevs *av* en läkare.',
+      'After a modal verb: Rummet måste *städas*.',
+      'Some verbs always end in -s but are not passive: *finnas, hoppas, minnas, trivas, lyckas, andas*.',
+      'With plural subjects, -s can mean "each other": Vi *ses* i morgon. De *kramas*.',
+      '*Bli* + particip is also passive, often for a single event: Han *blev vald*.'
+    ],
+    table: [['Form', 'Aktiv', 'Passiv'], ['Presens', 'Kocken lagar maten.', 'Maten lagas.'], ['Preteritum', 'Kocken lagade maten.', 'Maten lagades.'], ['Perfekt', 'Kocken har lagat maten.', 'Maten har lagats.'], ['Infinitiv', 'Kocken ska laga maten.', 'Maten ska lagas.']],
+    items: [
+      { lv: 'C', type: 'fill', q: 'Vi ___ på lördag!', a: ['ses'], options: ['ser', 'ses', 'såg'], why: 'See each other: ses.' },
+      { lv: 'C', type: 'fill', q: 'Det ___ många kaféer i stan.', a: ['finns'], options: ['är finns', 'finns', 'finnas'], why: 'Finnas, presens: finns.' },
+      { lv: 'C', type: 'fill', q: 'Jag ___ att du mår bättre snart.', a: ['hoppas'], options: ['hoppas', 'hoppar', 'hoppades'], why: 'Hoppas always ends in -s. "Hoppar" means jumps.' },
+      { lv: 'D', type: 'fill', q: 'Frukosten ___ mellan sju och tio varje dag.', a: ['serveras'], options: ['serverar', 'serveras', 'servera'], why: 'Breakfast does not serve itself: passive.' },
+      { lv: 'D', type: 'fill', q: 'Huset ___ år 1920.', hint: 'bygga, passive', a: ['byggdes'], why: 'Preteritum byggde + s.' },
+      { lv: 'D', type: 'fill', q: 'Affären ___ klockan åtta varje kväll.', a: ['stängs'], options: ['stänger av', 'stängs', 'stängd'], why: 'Stänger: stem stäng + s.' },
+      { lv: 'D', type: 'fill', q: 'Räkningen måste ___ före fredag.', a: ['betalas'], options: ['betalar', 'betalas', 'betalades'], why: 'Infinitive + s after måste.' },
+      { lv: 'D', type: 'fill', q: 'Romanen skrevs ___ en ung författare.', a: ['av'], options: ['av', 'från', 'med'], why: 'The person who does it: av.' },
+      { lv: 'D', type: 'fill', q: 'Vägen har ___ på grund av olyckan.', hint: 'stänga, passive', a: ['stängts'], why: 'Supinum stängt + s.' },
+      { lv: 'D', type: 'fill', q: 'Hon ___ bra på sitt nya jobb.', a: ['trivs'], options: ['trivs', 'triver', 'trivas'], why: 'Trivas is an s-verb: trivs.' },
+      { lv: 'D', type: 'order', q: 'Start with "maten". Passive.', en: 'The food must be kept cold.', a: 'maten|måste|förvaras|kallt', why: 'Modal verb + infinitive ending in -s.' },
+      { lv: 'D', type: 'order', q: 'Start with "i Sverige". Passive.', en: 'In Sweden a lot of coffee is drunk.', a: 'i Sverige|dricks|mycket kaffe', why: 'Place first, then the passive verb.' }
+    ]
+  },
+  {
+    id: 'conditional', title: 'Om-satser och skulle', en: 'Conditionals and reported speech',
+    rules: [
+      'Possible: *om* + presens, then presens or ska: Om det *regnar stannar* vi hemma.',
+      'Imagined now: om + *hade* or another preteritum, then *skulle* + infinitive: Om jag *hade* tid *skulle* jag *resa*.',
+      'Too late: om + *hade* + supinum, then *skulle ha* + supinum: Om jag *hade vetat skulle* jag *ha ringt*.',
+      'If the om-clause comes first, the next word is the verb: Om du vill *kan vi* gå.',
+      '*Skulle vilja* is polite: Jag *skulle vilja* boka en tid.',
+      'When you report what someone said, move one step back in time: "Jag är trött." Han sa att han *var* trött.',
+      'In reported speech *ska* becomes *skulle*, and questions use *om*: Hon frågade *om* jag *skulle* komma.'
+    ],
+    table: [['Typ', 'Om-sats', 'Huvudsats'], ['Möjligt', 'Om jag har tid', 'kommer jag.'], ['Tänkt nu', 'Om jag hade tid', 'skulle jag komma.'], ['För sent', 'Om jag hade haft tid', 'skulle jag ha kommit.']],
+    items: [
+      { lv: 'C', type: 'fill', q: 'Om det ___ i morgon stannar vi hemma.', a: ['regnar'], options: ['regnar', 'regnade', 'regna'], why: 'A real possibility: presens.' },
+      { lv: 'C', type: 'fill', q: 'Om du vill ___ ta en kaffe.', a: ['kan vi'], options: ['vi kan', 'kan vi', 'vi kunna'], why: 'The om-clause fills place 1, so the verb comes next.' },
+      { lv: 'C', type: 'fill', q: 'Jag skulle ___ boka en tid hos läkaren.', a: ['vilja'], options: ['vill', 'vilja', 'ville'], why: 'Skulle + infinitive: vilja.' },
+      { lv: 'D', type: 'fill', q: 'Om jag ___ mer pengar skulle jag köpa ett hus.', a: ['hade'], options: ['har', 'hade', 'haft'], why: 'Imagined now: preteritum in the om-clause.' },
+      { lv: 'D', type: 'fill', q: 'Om jag var du ___ jag prata med chefen.', a: ['skulle'], options: ['ska', 'skulle', 'skall'], why: 'Imagined: skulle + infinitive.' },
+      { lv: 'D', type: 'fill', q: 'Om vi hade tagit tåget skulle vi ha ___ i tid.', hint: 'komma', a: ['kommit'], why: 'Too late: skulle ha + supinum.' },
+      { lv: 'D', type: 'fill', q: 'Hon sa att hon ___ trött.', hint: 'vara', a: ['var'], why: 'Reported speech after "sa": one step back, är becomes var.' },
+      { lv: 'D', type: 'fill', q: 'Han lovade att han ___ ringa nästa dag.', a: ['skulle'], options: ['ska', 'skulle', 'skulla'], why: 'Ska becomes skulle after a past verb.' },
+      { lv: 'D', type: 'fill', q: 'De frågade ___ jag hade körkort.', a: ['om'], options: ['om', 'att', 'vad'], why: 'A reported yes/no question uses om.' },
+      { lv: 'D', type: 'fill', q: 'Om du ___ sagt det tidigare skulle jag ha hjälpt dig.', a: ['hade'], options: ['har', 'hade', 'skulle'], why: 'Too late: hade + supinum.' },
+      { lv: 'C', type: 'order', q: 'Start with "om jag har tid".', en: 'If I have time, I will call you.', a: 'om jag har tid|ringer|jag|dig', why: 'The whole om-clause is place 1. Then verb and subject.' },
+      { lv: 'D', type: 'order', q: 'Start with "om jag hade tid".', en: 'If I had time, I would travel more.', a: 'om jag hade tid|skulle|jag|resa|mer', why: 'Place 1 is the om-clause, then skulle + subject + infinitive.' }
+    ]
+  },
+  {
+    id: 'participles', title: 'Particip', en: 'Participles as adjectives',
+    rules: [
+      '*Perfekt particip* describes a result and agrees like an adjective: en *stängd* dörr, ett *stängt* fönster, *stängda* dörrar.',
+      'Group 1 ends in -ad, -at, -ade: en *målad* vägg, ett *målat* bord, *målade* väggar.',
+      'Group 4 ends in -en, -et, -na: en *skriven* text, ett *skrivet* brev, *skrivna* brev.',
+      '*Är* + particip is a state. *Blir* + particip is an event: Dörren *är* låst. Dörren *blir* låst klockan nio.',
+      'After *har*, use supinum, which never changes: Jag *har skrivit* breven. Breven *är skrivna*.',
+      '*Presens particip* ends in *-ande* or *-ende* and never changes: en *leende* man, två *spännande* böcker.'
+    ],
+    table: [['Grupp', 'en', 'ett', 'plural'], ['1 måla', 'målad', 'målat', 'målade'], ['2a stänga', 'stängd', 'stängt', 'stängda'], ['2b köpa', 'köpt', 'köpt', 'köpta'], ['3 sy', 'sydd', 'sytt', 'sydda'], ['4 skriva', 'skriven', 'skrivet', 'skrivna']],
+    items: [
+      { lv: 'D', type: 'fill', q: 'Affären är ___ på söndagar.', a: ['stängd'], options: ['stängd', 'stängt', 'stängda'], why: 'En affär: stängd.' },
+      { lv: 'D', type: 'fill', q: 'Fönstret är ___.', a: ['stängt'], options: ['stängd', 'stängt', 'stängda'], why: 'Ett fönster: stängt.' },
+      { lv: 'D', type: 'fill', q: 'Alla biljetter är ___.', a: ['sålda'], options: ['såld', 'sålt', 'sålda'], why: 'Plural: sålda.' },
+      { lv: 'D', type: 'fill', q: 'Brevet är ___ på engelska.', a: ['skrivet'], options: ['skrivit', 'skrivet', 'skriven'], why: 'Ett brev: skrivet. "Skrivit" only comes after har or hade.' },
+      { lv: 'D', type: 'fill', q: 'Jag har ___ två brev i dag.', a: ['skrivit'], options: ['skrivit', 'skrivet', 'skrivna'], why: 'After har: supinum.' },
+      { lv: 'D', type: 'fill', q: 'Det var en mycket ___ film.', a: ['spännande'], options: ['spännande', 'spänd', 'spännandes'], why: 'Presens particip never changes.' },
+      { lv: 'D', type: 'fill', q: 'Väggarna är nyligen ___.', hint: 'måla', a: ['målade'], why: 'Plural, group 1: målade.' },
+      { lv: 'D', type: 'fill', q: 'Hon ___ vald till ordförande förra året.', a: ['blev'], options: ['blev', 'är', 'har'], why: 'An event: blev vald.' },
+      { lv: 'D', type: 'fill', q: 'Cykeln är ___.', a: ['stulen'], options: ['stulen', 'stulit', 'stulna'], why: 'En cykel, group 4: stulen.' },
+      { lv: 'D', type: 'fill', q: 'De ___ barnen lekte i parken.', a: ['leende'], options: ['leende', 'leenda', 'leendet'], why: 'Presens particip never changes, not even in plural.' },
+      { lv: 'D', type: 'order', q: 'Start with "mötet".', en: 'The meeting is cancelled because of illness.', a: 'mötet|är|inställt|på grund av|sjukdom', why: 'Ett möte: inställt.' },
+      { lv: 'D', type: 'order', q: 'Start with "alla fönster".', en: 'All the windows are locked at night.', a: 'alla fönster|är|låsta|på natten', why: 'Plural: låsta.' }
+    ]
+  },
+  {
+    id: 'det', title: 'Det som subjekt', en: 'Sentences with "det"',
+    rules: [
+      'Every Swedish sentence needs a subject. With weather, time and distance it is *det*: *Det* regnar. *Det* är sent.',
+      '*Det finns* says that something exists. It is the same for singular and plural: *Det finns* två banker här.',
+      'Use *det* + verb to introduce something new. The noun is indefinite: *Det sitter en katt* på bordet.',
+      'Give an opinion with *det är* + adjective + att: *Det är viktigt att* sova.',
+      'For emphasis, use *det är* … *som*: *Det är* du *som* bestämmer.',
+      '*Det* can stand for a whole idea: Jag tror *det*. Jag vet *det* inte.'
+    ],
+    table: [['Använd det för', 'Exempel', 'English'], ['väder', 'Det snöar.', 'It is snowing.'], ['tid', 'Det är måndag i dag.', 'It is Monday today.'], ['något finns', 'Det finns kaffe.', 'There is coffee.'], ['något nytt', 'Det står en bil där.', 'There is a car standing there.'], ['en åsikt', 'Det är roligt att läsa.', 'It is fun to read.'], ['betoning', 'Det är jag som ringde.', 'I am the one who called.']],
+    items: [
+      { lv: 'C', type: 'fill', q: '___ regnar ute.', a: ['Det'], options: ['Den', 'Det', 'Han'], why: 'Weather: det.' },
+      { lv: 'C', type: 'fill', q: 'Det ___ tre skolor i området.', a: ['finns'], options: ['finns', 'är finns', 'finnas'], why: 'Something exists: det finns.' },
+      { lv: 'C', type: 'fill', q: 'I dag ___ mycket kallt.', a: ['är det'], options: ['det är', 'är det', 'är'], why: '"I dag" is first, so the verb comes before det.' },
+      { lv: 'C', type: 'fill', q: 'Det är svårt ___ hitta en lägenhet.', a: ['att'], options: ['att', 'och', 'för'], why: 'Det är + adjective + att + infinitive.' },
+      { lv: 'C', type: 'fill', q: 'Det sitter ___ på balkongen.', a: ['en katt'], options: ['katten', 'en katt', 'katt'], why: 'Something new is indefinite: en katt.' },
+      { lv: 'C', type: 'fill', q: 'Kommer hon? – Ja, jag tror ___.', a: ['det'], options: ['det', 'den', 'så'], why: 'Det stands for the whole idea.' },
+      { lv: 'D', type: 'fill', q: 'Det är Anna ___ har bakat kakan.', a: ['som'], options: ['som', 'vem', 'att'], why: 'Emphasis: det är … som.' },
+      { lv: 'D', type: 'fill', q: 'Det är viktigt att man ___ läser instruktionen för snabbt.', a: ['inte'], options: ['inte', 'ingen', 'aldrig har'], why: 'Inte before the verb in the att-clause.' },
+      { lv: 'D', type: 'fill', q: 'Det var i Uppsala ___ vi träffades.', a: ['som'], options: ['som', 'var', 'när'], why: 'Emphasis on the place: det var … som.' },
+      { lv: 'D', type: 'fill', q: 'Det ___ att många är nöjda med förslaget.', a: ['verkar som'], options: ['verkar som', 'ser', 'finns'], why: 'Det verkar som att: it seems that.' },
+      { lv: 'C', type: 'order', q: 'Start with "det".', en: 'There are many parks in the city.', a: 'det|finns|många parker|i staden', why: 'Det finns + something indefinite.' },
+      { lv: 'D', type: 'order', q: 'Start with "i köket".', en: 'There is a man standing in the kitchen.', a: 'i köket|står|det|en man', why: 'Place first, so the verb comes before det.' }
+    ]
+  },
+  {
+    id: 'place', title: 'Här, hit och härifrån', en: 'Adverbs of place',
+    rules: [
+      'Many place words have three forms: being somewhere, going there and coming from there.',
+      '*Var?* Being in a place: här, där, *hemma*, inne, ute.',
+      '*Vart?* Going to a place: hit, dit, *hem*, in, ut.',
+      '*Varifrån?* Coming from a place: härifrån, därifrån, *hemifrån*, inifrån, utifrån.',
+      'Verbs that show movement, like gå, åka, komma and resa, usually take the *vart* form: Kom *hit*! Jag åker *hem*.',
+      'Verbs like vara, bo, stanna, sitta and jobba take the *var* form: Jag jobbar *hemma*.'
+    ],
+    table: [['Var?', 'Vart?', 'Varifrån?'], ['här', 'hit', 'härifrån'], ['där', 'dit', 'därifrån'], ['hemma', 'hem', 'hemifrån'], ['inne', 'in', 'inifrån'], ['ute', 'ut', 'utifrån'], ['uppe', 'upp', 'uppifrån'], ['nere', 'ner', 'nerifrån'], ['borta', 'bort', 'bortifrån']],
+    items: [
+      { lv: 'C', type: 'fill', q: 'Jag är trött. Jag vill gå ___.', a: ['hem'], options: ['hemma', 'hem', 'hemifrån'], why: 'Movement to: hem.' },
+      { lv: 'C', type: 'fill', q: 'I dag jobbar jag ___.', a: ['hemma'], options: ['hemma', 'hem', 'hemifrån'], why: 'Being in a place: hemma.' },
+      { lv: 'C', type: 'fill', q: 'Kom ___ ett ögonblick!', a: ['hit'], options: ['här', 'hit', 'härifrån'], why: 'Movement to: hit.' },
+      { lv: 'C', type: 'fill', q: 'Det är kallt ___ i dag.', a: ['ute'], options: ['ute', 'ut', 'utifrån'], why: 'Being in a place: ute.' },
+      { lv: 'C', type: 'fill', q: 'Vi går ___ och leker i snön.', a: ['ut'], options: ['ute', 'ut', 'utanför'], why: 'Movement to: ut.' },
+      { lv: 'C', type: 'fill', q: 'Paris är vackert. Vi reste ___ förra året.', a: ['dit'], options: ['där', 'dit', 'därifrån'], why: 'Movement to: dit.' },
+      { lv: 'C', type: 'fill', q: 'Hur långt är det ___ till stationen?', a: ['härifrån'], options: ['här', 'hit', 'härifrån'], why: 'Movement from: härifrån.' },
+      { lv: 'D', type: 'fill', q: 'Hon flyttade ___ när hon var nitton.', a: ['hemifrån'], options: ['hemma', 'hemifrån', 'inne'], why: 'Moving away from home: hemifrån.' },
+      { lv: 'D', type: 'fill', q: 'Hissen är trasig, så vi måste gå ___ till femte våningen.', a: ['upp'], options: ['uppe', 'upp', 'uppifrån'], why: 'Movement to: upp.' },
+      { lv: 'D', type: 'fill', q: 'När vi kom ___ var affären redan stängd.', a: ['dit'], options: ['där', 'dit', 'därifrån'], why: 'Komma is movement: kom dit.' },
+      { lv: 'C', type: 'order', q: 'Start with "när".', en: 'When are you coming home?', a: 'när|kommer|du|hem', end: '?', why: 'Komma is movement: hem.' },
+      { lv: 'D', type: 'order', q: 'Start with "därifrån".', en: 'From there you can see the whole city.', a: 'därifrån|kan|man|se|hela staden', why: '"Därifrån" is first, so the verb is second.' }
+    ]
+  },
+  {
+    id: 'time', title: 'Klockan, datum och tid', en: 'Clock, dates and time',
+    rules: [
+      '*Halv* counts towards the next hour: halv tre is 2.30, not 3.30.',
+      '*Över* is past, *i* is to: kvart *över* två (2.15), kvart *i* tre (2.45).',
+      'Around the half hour: *fem i halv* tre (2.25), *fem över halv* tre (2.35).',
+      'No preposition before klockan: Vi ses *klockan åtta*.',
+      'Dates use den + ordinal number: *den femte* maj. In writing: den 5 maj. Months have a small letter.',
+      'Today\'s parts of the day: *i morse* (this morning), *i eftermiddag, i kväll, i natt*. Usual habits: *på morgonen, på kvällen*.',
+      '*En och en halv* timme, but *ett och ett halvt* år.'
+    ],
+    table: [['Siffra', 'Ordningstal', 'Siffra', 'Ordningstal'], ['1', 'första', '7', 'sjunde'], ['2', 'andra', '8', 'åttonde'], ['3', 'tredje', '9', 'nionde'], ['4', 'fjärde', '10', 'tionde'], ['5', 'femte', '11', 'elfte'], ['6', 'sjätte', '12', 'tolfte']],
+    items: [
+      { lv: 'C', type: 'fill', q: 'Klockan är 14.30. Den är ___ tre.', a: ['halv'], options: ['halv', 'kvart i', 'kvart över'], why: 'Halv tre is half an hour before three.' },
+      { lv: 'C', type: 'fill', q: 'Klockan är 8.45. Den är kvart ___ nio.', a: ['i'], options: ['i', 'över', 'på'], why: 'Fifteen minutes to nine: kvart i.' },
+      { lv: 'C', type: 'fill', q: 'Klockan är 10.15. Den är kvart ___ tio.', a: ['över'], options: ['i', 'över', 'om'], why: 'Fifteen minutes past ten: kvart över.' },
+      { lv: 'C', type: 'fill', q: 'Klockan är 6.25. Den är fem i halv ___.', a: ['sju'], options: ['sex', 'sju', 'åtta'], why: '6.30 is halv sju, so 6.25 is fem i halv sju.' },
+      { lv: 'C', type: 'fill', q: 'Mötet börjar ___ nio.', a: ['klockan'], options: ['på klockan', 'klockan', 'i klockan'], why: 'No preposition before klockan.' },
+      { lv: 'C', type: 'fill', q: 'Jag fyller år den ___ juni.', a: ['tredje'], options: ['tre', 'tredje', 'tredjen'], why: 'Dates use ordinal numbers.' },
+      { lv: 'C', type: 'fill', q: 'Jag vaknade tidigt ___.', a: ['i morse'], options: ['i morse', 'i morgon', 'på morgon'], why: 'This morning, already past: i morse.' },
+      { lv: 'C', type: 'fill', q: 'Hon brukar träna ___.', a: ['på kvällen'], options: ['i kvällen', 'på kvällen', 'kväll'], why: 'A habit: på kvällen.' },
+      { lv: 'D', type: 'fill', q: 'Resan tar en och en ___ timme.', a: ['halv'], options: ['halv', 'halvt', 'halva'], why: 'En timme: en halv.' },
+      { lv: 'D', type: 'fill', q: 'Kursen pågår i ett och ett ___ år.', a: ['halvt'], options: ['halv', 'halvt', 'halva'], why: 'Ett år: ett halvt.' },
+      { lv: 'C', type: 'order', q: 'Start with "tåget".', en: 'The train leaves at half past seven from platform two.', a: 'tåget|går|halv åtta|från spår två', why: '7.30 is halv åtta.' },
+      { lv: 'D', type: 'order', q: 'Start with "den första mars".', en: 'On the first of March I start my new job.', a: 'den första mars|börjar|jag|mitt nya jobb', why: 'The date fills place 1, so the verb comes next.' }
+    ]
   }
 ];

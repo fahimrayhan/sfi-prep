@@ -559,10 +559,13 @@ const grammarItems = t => t.items.filter(inLevel).map(i => ({ ...i, topic: t }))
 function grammarHome() {
   return page('Grammatik', 'Read the rule, then drill it. Mixed practice picks your weaker topics more often.',
     el('div.row', {}, link('Start mixed practice', '#/grammar/mix', '.primary')),
-    el('section.panel', {}, el('ul.list', {}, D.grammar.filter(t => grammarItems(t).length).map(t =>
-      el('li', {}, el('a', { href: '#/grammar/' + t.id },
-        el('div', {}, sv('h3', t.title), el('p.small.muted', {}, t.en)),
-        el('span.score', {}, pctText(accuracy('g:' + t.id)))))))));
+    [...new Set(Object.values(D.lessons).map(x => x.group))].map(group => {
+      const topics = Object.keys(D.lessons).filter(id => D.lessons[id].group === group).map(id => D.grammar.find(t => t.id === id)).filter(t => grammarItems(t).length);
+      return topics.length > 0 && el('section.panel.stack', {}, sv('h2', group), el('ul.list', {}, topics.map(t =>
+        el('li', {}, el('a', { href: '#/grammar/' + t.id },
+          el('div', {}, sv('h3', t.title), el('p.small.muted', {}, t.en)),
+          el('span.score', {}, pctText(accuracy('g:' + t.id))))))));
+    }));
 }
 
 const ROLES = { s: 'Subjekt', v: 'Verb', a: 'Adverb', o: 'Objekt', t: 'Tid', c: 'Inledare' };
@@ -597,30 +600,62 @@ const timelineVisual = x => el('div.timeline', {}, x.rows.map(r => el('div', {},
   sv('div.track', el('span.now', {}, 'nu'), r.marks.map(([type, at, width, label]) =>
     el('span.mark.' + type, { style: `left:${at}%;width:${width || 0}%` }, label && el('small', {}, label)))))));
 
+const plain = s => s.replace(/~[^~]*~|\*/g, '').trim();
+const parts = s => s.split(/(\*[^*]+\*|~[^~]+~)/).filter(Boolean).map(p =>
+  p[0] === '*' ? el('span.ending', {}, p.slice(1, -1)) : p[0] === '~' ? el('del', {}, p.slice(1, -1)) : p);
+
 const sceneVisual = x => [
   el('p.small.muted', {}, 'Tap a picture to hear the sentence.'),
-  el('div.scenes', {}, x.scenes.map(s => el('button.scene', { type: 'button', onclick: () => say(`Bollen är ${s.word} ${s.rest}.`) },
+  el('div.scenes', {}, x.scenes.map(s => el('button.scene', { type: 'button', onclick: () => say(plain(s.text)) },
     el('span', { 'aria-hidden': 'true', innerHTML: `<svg viewBox="0 -4 130 102">${s.svg}</svg>` }),
-    sv('span', 'Bollen är ', el('strong', {}, s.word), ` ${s.rest}.`), el('span.small.muted', {}, s.en))))
+    sv('span', rich(s.text)), el('span.small.muted', {}, s.en))))
 ];
 
-const VISUALS = { order: orderVisual, timeline: timelineVisual, scenes: sceneVisual };
-const visual = (id, tag = 'h2') => {
-  const x = D.visuals[id];
-  return x && el('div.stack.visual', {}, sv(tag, x.title), VISUALS[x.type](x));
-};
+const buildVisual = x => [
+  el('div.build', { lang: 'sv' }, x.rows.map(([label, from, ...forms]) => el('div', {},
+    el('span.gender' + (label === 'en' || label === 'ett' ? '.' + label : ''), {}, label), el('span', {}, parts(from)),
+    forms.map(f => [el('span.muted', { 'aria-hidden': 'true' }, '→'), el('strong', {}, parts(f))])))),
+  x.note && el('p.small.muted', {}, x.note)
+];
+
+const scaleVisual = x => el('div.scale', {}, x.rows.map(([text, en, v]) => el('div', {},
+  el('div', {}, sv('p', rich(text)), el('p.small.muted', {}, en)), el('div.meter', { 'aria-hidden': 'true' }, el('i', { style: `width:${v}%` })))));
+
+const VISUALS = { order: orderVisual, timeline: timelineVisual, scenes: sceneVisual, build: buildVisual, scale: scaleVisual };
+const visual = (id, tag = 'h2') => [].concat(D.visuals[id] || []).map(x => el('div.stack.visual', {}, sv(tag, x.title), VISUALS[x.type](x)));
+
+function exampleList(examples) {
+  const list = el('ul.examples');
+  let testing = false;
+  const draw = () => list.replaceChildren(...examples.map(([text, en]) => {
+    const line = sv('strong', text);
+    line.hidden = testing;
+    const b = btn(testing ? 'Show' : '▶', () => { line.hidden = false; b.textContent = '▶'; say(text); }, '.small', { 'aria-label': testing ? `Show the Swedish for: ${en}` : `Listen: ${text}` });
+    return el('li', {}, b, el('div', {}, line, el('p.small.muted', {}, en)));
+  }));
+  const toggle = btn('Test yourself', () => { testing = !testing; toggle.textContent = testing ? 'Show all' : 'Test yourself'; draw(); }, '.small');
+  draw();
+  return el('section.panel.stack', {}, el('div.between', {}, el('h2', {}, 'Examples'), toggle),
+    el('p.small.muted', {}, 'Test yourself hides the Swedish. Say each sentence out loud before you show it.'), list);
+}
 
 function grammarTopic(id) {
   const t = D.grammar.find(x => x.id === id);
   if (!t) return null;
-  const total = grammarItems(t).length, n = Math.min(total, PACE[state.pace].drill);
-  const picture = visual(id);
+  const x = D.lessons[id], total = grammarItems(t).length, n = Math.min(total, PACE[state.pace].drill);
+  const practise = () => n ? el('div.row', {}, link(`Practise ${n} questions`, `#/grammar/${id}/drill`, '.primary'), el('span.small.muted', {}, `Picked at random from ${total}`)) : el('p.muted', {}, 'No questions at this level yet.');
   return [back('#/grammar', 'Grammatik'), ...page(t.title, t.en,
-    picture && el('section.panel', {}, picture),
-    el('section.panel.stack', {},
+    practise(),
+    el('section.panel.stack', {}, el('h2', {}, 'In short'), el('p.idea', {}, x.idea), el('div.fb.info', {}, el('p', {}, el('strong', {}, 'Remember: '), rich(x.tip)))),
+    visual(id).map(v => el('section.panel', {}, v)),
+    exampleList(x.examples),
+    el('section.panel.stack', {}, el('h2', {}, 'The rules'),
       el('ul.rules', {}, t.rules.map(r => el('li', {}, rich(r)))),
       t.table && table(t.table)),
-    n ? el('div.row', {}, link(`Practise ${n} questions`, `#/grammar/${id}/drill`, '.primary'), el('span.small.muted', {}, `Picked at random from ${total}`)) : el('p.muted', {}, 'No questions at this level yet.'))];
+    el('section.panel.stack', {}, el('h2', {}, 'Common mistakes'),
+      el('ul.mistakes', {}, x.mistakes.map(([wrong, right]) => el('li', {},
+        el('p', {}, el('span.no', { 'aria-label': 'Wrong' }, '✗ '), sv('span', wrong)), el('p', {}, el('span.ok', { 'aria-label': 'Right' }, '✓ '), sv('strong', right)))))),
+    practise())];
 }
 
 function mixItems() {
