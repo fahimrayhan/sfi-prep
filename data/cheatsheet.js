@@ -3,7 +3,7 @@ window.SFI = window.SFI || {};
 // tables: rows[0] is the header. Text between asterisks is shown in bold.
 SFI.cheatsheet = [
   {
-    title: 'Verbgrupper', en: 'Verb groups 1–4',
+    title: 'Verbgrupper', en: 'Verb groups 1–4', visuals: ['tenses'],
     tables: [
       { rows: [
         ['Grupp', 'Presens', 'Preteritum', 'Supinum', 'Exempel'],
@@ -82,7 +82,7 @@ SFI.cheatsheet = [
     ]
   },
   {
-    title: 'Ordföljd', en: 'V2 and BIFF',
+    title: 'Ordföljd', en: 'V2 and BIFF', visuals: ['v2', 'biff'],
     tables: [
       { title: 'Huvudsats: verbet på plats 2', rows: [
         ['Först', 'Verb 1', 'Subjekt', 'Adverb', 'Verb 2', 'Resten'],

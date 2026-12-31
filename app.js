@@ -565,11 +565,58 @@ function grammarHome() {
         el('span.score', {}, pctText(accuracy('g:' + t.id)))))))));
 }
 
+const ROLES = { s: 'Subjekt', v: 'Verb', a: 'Adverb', o: 'Objekt', t: 'Tid', c: 'Inledare' };
+
+function orderVisual(x) {
+  const lead = sv('span.order-lead'), row = sv('ol.order' + (x.numbered ? '.numbered' : '')), note = el('p.small'), audio = el('span');
+  const blocks = {};
+  const show = i => {
+    const step = x.steps[i], before = {};
+    for (const [role, b] of Object.entries(blocks)) if (b.isConnected) before[role] = b.getBoundingClientRect();
+    lead.textContent = step.lead || '';
+    row.replaceChildren(...step.words.map(([role, text, label]) => {
+      const b = blocks[role] ||= el('li.' + role);
+      b.replaceChildren(el('strong', {}, text), el('small', {}, label || ROLES[role]));
+      return b;
+    }));
+    note.textContent = step.note;
+    audio.replaceChildren(audioBtn([step.lead, ...step.words.map(w => w[1])].filter(Boolean).join(' ') + (step.end || '.')));
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    for (const [role] of step.words) {
+      const b = blocks[role], from = before[role], to = b.getBoundingClientRect();
+      if (from) b.animate([{ transform: `translate(${from.left - to.left}px, ${from.top - to.top}px)` }, { transform: 'none' }], { duration: 450, easing: 'ease-in-out' });
+      else if (Object.keys(before).length) b.animate([{ opacity: 0 }, { opacity: 1 }], 450);
+    }
+  };
+  show(0);
+  return [el('div.row', { lang: 'sv' }, seg(x.title, x.steps.map((s, i) => [i, s.name]), 0, show)), el('div', {}, lead, row), el('div.between', { 'aria-live': 'polite' }, note, audio)];
+}
+
+const timelineVisual = x => el('div.timeline', {}, x.rows.map(r => el('div', {},
+  el('div', {}, sv('h3', r.name), sv('p', rich(r.ex)), el('p.small.muted', {}, r.note)),
+  sv('div.track', el('span.now', {}, 'nu'), r.marks.map(([type, at, width, label]) =>
+    el('span.mark.' + type, { style: `left:${at}%;width:${width || 0}%` }, label && el('small', {}, label)))))));
+
+const sceneVisual = x => [
+  el('p.small.muted', {}, 'Tap a picture to hear the sentence.'),
+  el('div.scenes', {}, x.scenes.map(s => el('button.scene', { type: 'button', onclick: () => say(`Bollen är ${s.word} ${s.rest}.`) },
+    el('span', { 'aria-hidden': 'true', innerHTML: `<svg viewBox="0 -4 130 102">${s.svg}</svg>` }),
+    sv('span', 'Bollen är ', el('strong', {}, s.word), ` ${s.rest}.`), el('span.small.muted', {}, s.en))))
+];
+
+const VISUALS = { order: orderVisual, timeline: timelineVisual, scenes: sceneVisual };
+const visual = (id, tag = 'h2') => {
+  const x = D.visuals[id];
+  return x && el('div.stack.visual', {}, sv(tag, x.title), VISUALS[x.type](x));
+};
+
 function grammarTopic(id) {
   const t = D.grammar.find(x => x.id === id);
   if (!t) return null;
   const total = grammarItems(t).length, n = Math.min(total, PACE[state.pace].drill);
+  const picture = visual(id);
   return [back('#/grammar', 'Grammatik'), ...page(t.title, t.en,
+    picture && el('section.panel', {}, picture),
     el('section.panel.stack', {},
       el('ul.rules', {}, t.rules.map(r => el('li', {}, rich(r)))),
       t.table && table(t.table)),
@@ -1055,6 +1102,7 @@ function syncPanel() {
 function cheatSheet() {
   const panels = D.cheatsheet.map(s => el('section.panel.stack', {},
     el('div', {}, sv('h2', s.title), el('p.small.muted', {}, s.en)),
+    s.visuals?.map(id => visual(id, 'h3')),
     s.tables.map(t => [t.title && sv('h3', t.title), table(t.rows)])));
   return page('Fuskblad', 'The patterns worth knowing by heart, on one page.',
     el('div.chips', {}, D.cheatsheet.map((s, i) => el('button.chip', { type: 'button', lang: 'sv', onclick: () => panels[i].scrollIntoView() }, s.title))),
